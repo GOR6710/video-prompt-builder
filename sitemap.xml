@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Candidate A / Prompt Builder — homepage + 3 inner pages.
+<!-- Candidate A / Prompt Builder — homepage + 3 guides + 4 legal pages.
      Site base URL (GitHub Pages project path; no trailing slash):
      https://gor6710.github.io/video-prompt-builder
      Set <lastmod> to the actual deploy date (YYYY-MM-DD). -->
@@ -18,6 +18,22 @@
   </url>
   <url>
     <loc>https://gor6710.github.io/video-prompt-builder/seedance-2-6-prompt-structure/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gor6710.github.io/video-prompt-builder/contact/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gor6710.github.io/video-prompt-builder/refund/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gor6710.github.io/video-prompt-builder/terms/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gor6710.github.io/video-prompt-builder/privacy/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
