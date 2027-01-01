@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seedance 2.6 Prompt Structure — The Six Parts in Order</title>
+  <meta name="description" content="How a Seedance 2.6 prompt is structured: subject, action, scene, style, camera and sound, plus references, dialogue marks and settings outside the prompt.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://gor6710.github.io/video-prompt-builder/seedance-2-6-prompt-structure/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Seedance 2.6 Prompt Structure — The Six Parts in Order">
+  <meta property="og:description" content="How a Seedance 2.6 prompt is structured: subject, action, scene, style, camera and sound, plus references, dialogue marks and settings outside the prompt.">
+  <meta property="og:url" content="https://gor6710.github.io/video-prompt-builder/seedance-2-6-prompt-structure/">
+  <meta property="og:site_name" content="Prompt Builder">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Seedance 2.6 Prompt Structure — The Six Parts in Order">
+  <meta name="twitter:description" content="How a Seedance 2.6 prompt is structured: subject, action, scene, style, camera and sound, plus references, dialogue marks and settings outside the prompt.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+.inner-article h1 { font-size: clamp(2rem, 5vw, 3.3rem); margin-bottom: 16px; }
+.inner-article code { font-family: var(--mono); font-size: 0.92em; background: var(--paper); padding: 1px 4px; border-radius: 4px; }
+.inner-article .example-prompt code { background: transparent; padding: 0; font-size: inherit; }
+.inner-article blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 10px 10px 0; }
+.inner-article blockquote p { margin: 10px 0; }
+.inner-article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.inner-article .template-group { margin-top: 24px; }
+.inner-article .example-card h4 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.inner-article .sources { margin-top: 28px; }
+.inner-article .sources h2 { margin-top: 0; }
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the labelled structure the official format?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 2.6 tutorial gives the six-part order, and the 2.5 prompt guide describes a one-sentence summary followed by a detailed shot plan. The labels are this site's layout. Both follow the documented components."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need all six parts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 2.6 tutorial says unnecessary parts can be omitted. In practice, name the subject and the action; add scene, style, camera and sound when they matter. If you leave out the camera, the model chooses the framing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do lighting and reference assets go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lighting is a visual detail, usually inside the scene or style description; the official guide does not document a separate lighting syntax. Reference assets are bound with @Image 1, @Video 1 and @Audio 1, with a note about what each supplies. This page's labelled layout gives lighting and reference their own lines for clarity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should duration or aspect ratio be written in the prompt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 2.6 tutorial lists them as generation parameters: duration is 4–30 seconds or auto (-1), and aspect ratio is 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 or adaptive. The 2.5 guide does use timestamps inside a prompt for pacing; if you add them, keep the last timestamp aligned with the duration setting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many reference assets can I attach?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Per the 2.6 tutorial, Seedance 2.6 and 2.5 accept up to 30 images, 10 videos and 10 audio clips per request; the Flash models accept 10 images, 5 videos and 5 audio clips. Each video or audio clip is 2–30 seconds, with 30 seconds total per type. For real people, a separate portrait workflow applies: a photo or clip showing a real person's face cannot be attached directly as a reference in the 2.6 and 2.5 line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use timestamps or shot labels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 2.5 prompt guide accepts timestamps or shot labels such as Shot 1, Shot 2. Timestamps use 1-second intervals. Keep the timeline continuous, balance how much happens in each range and avoid timestamps for very fast actions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the same structure work for Seedance 2.5 and the Flash models?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The prompt order and writing method are shared. Settings differ: the 2.6 tutorial lists resolution, reference limits and Draft-mode support by model. Check the table above before choosing those values."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span class="wordmark">Prompt Builder</span>
+      <nav aria-label="On this page">
+        <a href="#the-skeleton">Skeleton</a>
+        <a href="#what-each-part-does">Parts</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="prose inner-article">
+<h1>Seedance 2.6 Prompt Structure</h1>
+<p>A Seedance 2.6 prompt has six parts, in this order: subject, action or event, scene and environment, visual style, camera movement or shot cuts, and sound. That order comes from the prompt rules in the official 2.6 tutorial. The detailed 2.5 prompt guide adds a one-sentence summary, a shot plan with timestamps or shot labels, and audio controls. This page shows the copyable skeleton, what each part does, two ways to lay out the same content, and which values belong in generation settings rather than in the prompt. It was checked on 1 January 2027 against official pages that showed a last update of 27 December 2026.</p>
+<p>Not affiliated with ByteDance, BytePlus, or Dreamina. Independent guide.</p>
+<p>Last updated: 2027-01-01</p>
+<h2 id="the-skeleton">The skeleton</h2>
+<pre class="example-prompt"><code class="language-text">Subject: [the person, product or thing, with one or two visible details]
+Action: [what happens]
+Scene: [where, when, weather, key background details]
+Style: [genre, look, colour or finish]
+Camera: [shot size, angle, movement, or how the shot changes]
+Lighting: [direction and mood]                      (optional)
+Reference: [@Image 1 = what it supplies]             (optional)
+Dialogue language: [language]                        (when there is dialogue)
+Audio: [music, sound effects, dialogue; negative requests]</code></pre>
+<p>The labels are this site's layout, not an official template. The 2.6 tutorial defines the component order; the 2.5 guide describes a one-sentence summary followed by a detailed shot plan. Lighting and reference assets are additional lines for clarity: the official guide has no separate lighting syntax and binds references with <code>@Image 1</code>, <code>@Video 1</code> and <code>@Audio 1</code>.</p>
+<h2 id="what-each-part-does">What each part does</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">What to write</th><th scope="col">Watch out for</th></tr></thead><tbody><tr><td>Subject</td><td>The main person, product or thing, with one or two visible details</td><td>Keep the same description across shots; avoid stacking contradictory details</td></tr><tr><td>Action or event</td><td>One clear thing that happens</td><td>Plain, concrete movement works better than idioms</td></tr><tr><td>Scene and environment</td><td>Location, time of day, weather and one or two background details</td><td>Too many background events compete with the main action</td></tr><tr><td>Visual style</td><td>Genre, look, colour or finish</td><td>Do not mix styles you cannot describe together</td></tr><tr><td>Camera movement or shot cuts</td><td>Shot size, angle, movement, or the change between shots</td><td>State what triggers a cut and how the transition works</td></tr><tr><td>Sound</td><td>Music, sound effects, dialogue and negative requests</td><td>Negative requests are requests; check the guide's limits</td></tr></tbody></table></div>
+<h2 id="two-layouts-for-the-same-content">Two layouts for the same content</h2>
+<p>The 2.6 tutorial gives the order; the 2.5 guide shows two common shapes. One is a short summary sentence followed by a detailed shot plan; the other is a continuous description. Below are two original versions of the same short scene. The first uses this site's labelled lines; the second uses a summary and a timestamped plan.</p>
+<p>Labeled version:</p>
+<pre class="example-prompt"><code class="language-text">Subject: &lt;Mira&gt;, a potter in a linen apron
+Action: presses her thumbs into the centre of a clay bowl as the wheel turns
+Scene: a sunlit studio at morning, shelves of raw pots behind her
+Style: quiet documentary, natural colour
+Camera: close-up, slow push-in, eye level
+Lighting: window light from the left, soft bounce from the table
+Audio: &lt;wheel humming&gt; and &lt;wet clay moving&gt;. No dialogue, no music, no subtitles.</code></pre>
+<p>Summary-plus-timeline version:</p>
+<pre class="example-prompt"><code class="language-text">A potter in a linen apron shapes a clay bowl at a wheel in a sunlit studio, quiet documentary style, slow close-up.
+
+0s-4s: Wide shot of the studio; &lt;Mira&gt; sits at the wheel, the room quiet.
+4s-8s: Close-up; her thumbs press into the clay; the camera pushes in slowly.
+Audio: &lt;wheel humming&gt; and &lt;wet clay moving&gt;. No dialogue, no music, no subtitles.</code></pre>
+<p>Both versions carry a subject, an action, a scene, a style, a camera instruction and sound. The timeline version spreads the action across time; the labelled version keeps a single-shot prompt compact. Choose one and stay consistent inside it.</p>
+<h2 id="reference-bound-structure">Reference-bound structure</h2>
+<p>When a product image, a motion clip or a voice clip should guide the output, name each asset by upload order and say what it provides. An original product example:</p>
+<pre class="example-prompt"><code class="language-text">Subject: the amber glass bottle from @Image 1, standing on a wet stone ledge
+Action: the bottle turns slowly as a drop falls from its dropper
+Scene: calm seawater at sunrise
+Style: high-end product commercial
+Camera: close-up, slow push-in, eye level; use @Video 1 only for the camera motion
+Lighting: golden-hour side light, soft white bounce
+Reference: @Image 1 = the bottle's shape, glass colour and label text (appearance only). @Video 1 = the camera motion (movement only). @Audio 1 = the voiceover (voice only).
+Dialogue language: English
+Audio: @Audio 1 voiceover: {One drop, every morning.} No music, no subtitles.</code></pre>
+<p>Reference rules worth keeping:</p>
+<ul><li>Use <code>@Image 1</code>, <code>@Video 1</code> and <code>@Audio 1</code>; numbering follows upload order.</li><li>State what each asset supplies and, when it matters, what must not be referenced.</li><li>With several subjects, list the mapping one by one. Do not rely on text inside the image alone.</li><li>If the reference already shows a detail accurately, refer to it instead of restating it.</li><li>Per the 2.6 tutorial, Seedance 2.6 and 2.5 accept up to 30 images, 10 videos and 10 audio clips per request; the Flash models accept 10 images, 5 videos and 5 audio clips. Each reference video or audio clip is 2–30 seconds, with a total of 30 seconds per type.</li><li>Portrait material is separate: the 2.6 tutorial points to a dedicated portrait workflow, and a photo or clip showing a real person's face cannot be attached directly as a reference in the 2.6 and 2.5 line.</li></ul>
+<h2 id="what-stays-outside-the-prompt">What stays outside the prompt</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">Values or limits</th><th scope="col">Where it belongs</th></tr></thead><tbody><tr><td>Duration</td><td>4–30 seconds, or auto (-1)</td><td>Generation parameter. Editing tasks use auto; first/last-frame generation accepts 4–30 or auto.</td></tr><tr><td>Aspect ratio</td><td>16:9, 4:3, 1:1, 3:4, 9:16, 21:9, adaptive</td><td>Generation parameter. Default adaptive; editing, extension and first-frame tasks require adaptive.</td></tr><tr><td>Resolution</td><td>2.6: 720p, 1080p, 4K. 2.6 Flash: 480p, 720p, 1080p. 2.5: 480p, 720p, 1080p, 4K. 2.5 Flash: 480p, 720p.</td><td>Generation parameter; values differ by model.</td></tr><tr><td>Reference inputs</td><td>2.6 / 2.5: 30 images, 10 videos, 10 audio. Flash: 10 images, 5 videos, 5 audio.</td><td>Request limit.</td></tr><tr><td>Draft mode</td><td>Seedance 2.5 only</td><td>Model feature; not available on the 2.6 series or 2.5 Flash.</td></tr><tr><td>Spoken languages</td><td>Chinese, Japanese, Korean, English, Spanish, Portuguese, Arabic, Thai, Vietnamese, Indonesian, Malay</td><td>Model capability listed in the 2.6 tutorial.</td></tr></tbody></table></div>
+<p>Timestamps are different from the duration parameter: the 2.5 guide supports timestamps inside a multi-shot prompt for pacing, while duration remains a separate generation value. If you use both, keep the last timestamp and the duration aligned.</p>
+<h2 id="structure-mistakes-and-what-to-try">Structure mistakes and what to try</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mistake</th><th scope="col">Why it causes trouble</th><th scope="col">Try instead</th></tr></thead><tbody><tr><td>Packing five beats into four seconds</td><td>The 2.5 guide says too much content in a time range can produce extra cuts or skip action</td><td>Give each beat room, extend the clip or cut a beat</td></tr><tr><td>Timestamping very fast action</td><td>The guide does not recommend timestamps for high-frequency motion</td><td>Describe the motion in plain language</td></tr><tr><td>No subject or no action</td><td>There is nothing to anchor the shot</td><td>Name one subject and one event</td></tr><tr><td>Contradictory camera moves</td><td>The camera instruction pulls in two directions</td><td>One movement per segment; state transitions clearly</td></tr><tr><td>Asset mapping only inside the image</td><td>Text inside the image may not be read or may be ignored</td><td>Write the mapping in the prompt</td></tr><tr><td>Mixing editing and reference tasks in one request</td><td>The 2.6 tutorial warns that complex tasks can be unstable</td><td>Split into simpler reference or editing passes</td></tr><tr><td>A dense storyboard with many panels</td><td>The 2.5 guide says storyboards are not followed exactly and dense boards are unreliable</td><td>Keep to about 15 panels or fewer; use simple line-art or keyframe references</td></tr><tr><td>A no-subtitle request with no reinforcement</td><td>The guide says subtitles cannot be fully eliminated</td><td>Use the guide's reduction tips and a clean reference video</td></tr></tbody></table></div>
+<h2 id="faq">Frequently asked questions</h2>
+
+<details>
+  <summary>Is the labelled structure the official format?</summary>
+  <p>No. The 2.6 tutorial gives the six-part order, and the 2.5 prompt guide describes a one-sentence summary followed by a detailed shot plan. The labels are this site's layout. Both follow the documented components.</p>
+</details>
+
+<details>
+  <summary>Do I need all six parts?</summary>
+  <p>The 2.6 tutorial says unnecessary parts can be omitted. In practice, name the subject and the action; add scene, style, camera and sound when they matter. If you leave out the camera, the model chooses the framing.</p>
+</details>
+
+<details>
+  <summary>Where do lighting and reference assets go?</summary>
+  <p>Lighting is a visual detail, usually inside the scene or style description; the official guide does not document a separate lighting syntax. Reference assets are bound with @Image 1, @Video 1 and @Audio 1, with a note about what each supplies. This page's labelled layout gives lighting and reference their own lines for clarity.</p>
+</details>
+
+<details>
+  <summary>Should duration or aspect ratio be written in the prompt?</summary>
+  <p>The 2.6 tutorial lists them as generation parameters: duration is 4–30 seconds or auto (-1), and aspect ratio is 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 or adaptive. The 2.5 guide does use timestamps inside a prompt for pacing; if you add them, keep the last timestamp aligned with the duration setting.</p>
+</details>
+
+<details>
+  <summary>How many reference assets can I attach?</summary>
+  <p>Per the 2.6 tutorial, Seedance 2.6 and 2.5 accept up to 30 images, 10 videos and 10 audio clips per request; the Flash models accept 10 images, 5 videos and 5 audio clips. Each video or audio clip is 2–30 seconds, with 30 seconds total per type. For real people, a separate portrait workflow applies: a photo or clip showing a real person's face cannot be attached directly as a reference in the 2.6 and 2.5 line.</p>
+</details>
+
+<details>
+  <summary>Should I use timestamps or shot labels?</summary>
+  <p>The 2.5 prompt guide accepts timestamps or shot labels such as Shot 1, Shot 2. Timestamps use 1-second intervals. Keep the timeline continuous, balance how much happens in each range and avoid timestamps for very fast actions.</p>
+</details>
+
+<details>
+  <summary>Does the same structure work for Seedance 2.5 and the Flash models?</summary>
+  <p>The prompt order and writing method are shared. Settings differ: the 2.6 tutorial lists resolution, reference limits and Draft-mode support by model. Check the table above before choosing those values.</p>
+</details>
+<section class="sources"><h2 id="sources">Sources</h2>
+<ul><li>BytePlus ModelArk — <strong>Dreamina-Seedance-2.5 series prompt guide</strong>. Page showed a last update of December 27, 2026; accessed January 1, 2027. <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide</a></li><li>BytePlus ModelArk — <strong>Dreamina-Seedance-2.6 and 2.5 series tutorial</strong>. Page showed a last update of December 27, 2026; accessed January 1, 2027. <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6" rel="noopener noreferrer">https://docs.byteplus.com/en/docs/modelark/seedance-2-6</a></li></ul></section>
+<h2 id="build-this-structure-in-a-form">Build this structure in a form</h2>
+<p>If you would rather fill the fields than type the labels, open the <a href="../">free prompt builder</a> on this site. It writes the same parts into a labelled prompt and runs in your browser.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+<p>Independent guide. <strong>Not affiliated with ByteDance, BytePlus, or Dreamina.</strong> &quot;Seedance&quot;, &quot;Dreamina&quot; and &quot;BytePlus&quot; are their owners' trademarks, used here only to describe the models. Prompt syntax and limits can change; the official documentation is the final reference.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seedance 2.6 Prompt Guide — Structure, Audio &amp; Camera</title>
+  <meta name="description" content="A practical Seedance 2.6 prompt guide: the six-part order, shot timing, camera and lighting wording, audio marks, reference assets and common fixes.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://gor6710.github.io/video-prompt-builder/seedance-2-6-prompt-guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Seedance 2.6 Prompt Guide — Structure, Audio &amp; Camera">
+  <meta property="og:description" content="A practical Seedance 2.6 prompt guide: the six-part order, shot timing, camera and lighting wording, audio marks, reference assets and common fixes.">
+  <meta property="og:url" content="https://gor6710.github.io/video-prompt-builder/seedance-2-6-prompt-guide/">
+  <meta property="og:site_name" content="Prompt Builder">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Seedance 2.6 Prompt Guide — Structure, Audio &amp; Camera">
+  <meta name="twitter:description" content="A practical Seedance 2.6 prompt guide: the six-part order, shot timing, camera and lighting wording, audio marks, reference assets and common fixes.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+.inner-article h1 { font-size: clamp(2rem, 5vw, 3.3rem); margin-bottom: 16px; }
+.inner-article code { font-family: var(--mono); font-size: 0.92em; background: var(--paper); padding: 1px 4px; border-radius: 4px; }
+.inner-article .example-prompt code { background: transparent; padding: 0; font-size: inherit; }
+.inner-article blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 10px 10px 0; }
+.inner-article blockquote p { margin: 10px 0; }
+.inner-article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.inner-article .template-group { margin-top: 24px; }
+.inner-article .example-card h4 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.inner-article .sources { margin-top: 28px; }
+.inner-article .sources h2 { margin-top: 0; }
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there an official Seedance 2.6 prompt guide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The official 2.6 tutorial contains a short prompt-rules section and points to the detailed 2.5 prompt guide for general prompt-writing methods. This page summarises both. It is independent and not affiliated with ByteDance, BytePlus, or Dreamina."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the order of the six parts matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 2.6 tutorial asks for that order and says unnecessary parts can be omitted. The 2.5 guide uses a one-sentence summary first, then a detailed plot description. Following one of those two structures is easier to check than an unordered paragraph."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are timestamps required?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 2.5 guide accepts timestamps or shot labels such as Shot 1, Shot 2. Timestamps use 1-second intervals. A single-shot prompt can be written without a timeline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long can a Seedance 2.6 clip be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The official tutorial lists a single video up to 30 seconds, with a duration parameter of 4–30 seconds or auto (-1). Editing tasks use auto. Check the current documentation before setting a value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a no-subtitles request always work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 2.5 guide says subtitle suppression cannot be fully eliminated and lists ways to make subtitles less likely. Treat the instruction as a request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a real person's photo as a reference?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Portrait material is separate: the 2.6 tutorial points to a dedicated portrait workflow, and a photo or clip showing a real person's face cannot be attached directly as a reference in the 2.6 and 2.5 line. Make sure you have the rights to any likeness you use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this guide apply to Seedance 2.5 and the Flash models?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The prompt order and writing method are shared. Settings differ: the 2.6 tutorial lists resolution, reference limits and Draft-mode support by model. The tables above follow that tutorial."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span class="wordmark">Prompt Builder</span>
+      <nav aria-label="On this page">
+        <a href="#the-six-parts-in-order">Six parts</a>
+        <a href="#camera-and-lighting-wording">Camera</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="prose inner-article">
+<h1>Seedance 2.6 Prompt Guide</h1>
+<p>Write a Seedance 2.6 prompt in six parts, in this order: subject, action or event, scene and environment, visual style, camera movement or shot cuts, and sound. The official 2.6 tutorial gives that order and says unnecessary parts can be omitted; the detailed 2.5 prompt guide adds a one-sentence summary, timed shot lists and audio controls. This guide turns those rules into a repeatable writing routine: one table for each part, a timing example, audio notation, reference-asset bindings and fixes for common failures. It was checked on 1 January 2027 against official pages that showed a last update of 27 December 2026.</p>
+<p>Not affiliated with ByteDance, BytePlus, or Dreamina. Independent guide.</p>
+<p>Last updated: 2027-01-01</p>
+<h2 id="the-six-parts-in-order">The six parts, in order</h2>
+<p>The 2.6 tutorial's prompt rules start with the order: subject, action or event, scene and environment, visual style, camera movement or shot cuts, and sound. Omit whatever a short video does not need. The table below uses the same order and an original example.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">What to write</th><th scope="col">Example (original)</th></tr></thead><tbody><tr><td>Subject</td><td>The main person, product or thing, with one or two visible details</td><td>a hand-thrown stoneware mug in deep olive glaze</td></tr><tr><td>Action or event</td><td>What happens in the shot</td><td>steam curls from the rim as a hand lifts the mug</td></tr><tr><td>Scene and environment</td><td>Location, time of day, weather and one or two background details</td><td>a cedar table beside a cabin window at sunrise</td></tr><tr><td>Visual style</td><td>Genre, look, film or lens feel, colour</td><td>editorial still-life photography, natural grain</td></tr><tr><td>Camera movement or shot cuts</td><td>Shot size, angle, movement or how the shot changes</td><td>close-up, slow push-in, eye level</td></tr><tr><td>Sound</td><td>Dialogue, music, sound effects or explicit negative requests</td><td>ceramic settling on wood; no dialogue, no music</td></tr></tbody></table></div>
+<p>The 2.5 prompt guide expresses the same idea as a one-sentence summary: subject, location, event, genre or style, and camera movement. You can write that summary first and then a shot list, or use labelled lines. The labels (<code>Subject:</code>, <code>Action:</code> and so on) are this site's layout, not an official template. What comes from the official rules is the order and the components.</p>
+<h2 id="start-with-a-one-sentence-summary">Start with a one-sentence summary</h2>
+<p>The 2.5 guide suggests a one-sentence summary before the shot details. An original example:</p>
+<blockquote><p>A potter shapes a bowl at a wheel in a sunlit studio, shot as a slow close-up in a quiet documentary style.</p></blockquote>
+<p>That sentence names a subject, a location, an event, a style and a camera movement. It gives the model a frame before you add detail. After it, write the shot or the time-based list. If you prefer labelled lines, write <code>Subject:</code>, <code>Action:</code>, <code>Scene:</code>, <code>Style:</code> and <code>Camera:</code> in that order and keep each line concrete.</p>
+<h2 id="time-the-shots">Time the shots</h2>
+<p>The 2.5 guide accepts timestamps or &quot;Shot N&quot; labels for a sequence. Its timestamp guidance uses 1-second intervals as the basic unit. Two balance rules are worth applying:</p>
+<ul><li>Too little content inside a time range gives the model room to improvise.</li><li>Too much content inside the same range can produce extra cuts or cause parts of the action to be skipped.</li><li>Timestamps are not recommended for controlling very fast, high-frequency actions; describe those in plain language instead.</li></ul>
+<p>An original three-beat example:</p>
+<pre class="example-prompt"><code class="language-text">0s-4s | 4s
+Visual: Wide shot of a wet crossing. &lt;Nadia&gt; waits under a dark green umbrella and checks the empty road.
+Camera: locked-off, eye level.
+Audio: &lt;rain on the umbrella&gt; and &lt;distant traffic&gt;. No music.
+
+4s-8s | 4s
+Visual: Medium close-up. She lowers the umbrella, looks at her watch and steps off the curb.
+Camera: slow push-in.
+Dialogue: &lt;Nadia&gt; says in English: {It's now or never.}
+
+8s-12s | 4s
+Visual: Close-up on her boots entering the water at the edge of the road.
+Camera: low angle, locked-off.
+Audio: &lt;a car passing through water&gt;.</code></pre>
+<p>Keep the timeline continuous; do not leave unexplained gaps. Timestamps are optional: a single labelled block without them is what this site's builder writes; add timestamps yourself if you want timed segments.</p>
+<h2 id="camera-and-lighting-wording">Camera and lighting wording</h2>
+<p>The 2.5 guide lists camera vocabulary that can be written directly. Use ordinary words and add a short explanation only for niche terms.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Camera idea</th><th scope="col">Plain wording</th></tr></thead><tbody><tr><td>Shot size</td><td>extreme wide shot, wide shot, medium shot, medium close-up, close-up</td></tr><tr><td>Movement</td><td>push in, pull out, pan, track, follow, orbit, dive, pull back, tilt up, handheld</td></tr><tr><td>Angle</td><td>low angle, overhead shot, first-person perspective</td></tr><tr><td>Common techniques</td><td>one-shot, dolly zoom, aerial view, FPV, bullet time, handheld, speed ramp</td></tr><tr><td>Transitions</td><td>State what triggers the cut and what the transition does, e.g. &quot;on the drum hit, cut to the empty street&quot;</td></tr></tbody></table></div>
+<p>Lighting has no separate documented syntax. Put light direction, quality and mood inside the visual description. This site's labelled layout gives lighting its own line as a convenience, not as an official field. For actions and expressions, choose concrete, descriptive sentences rather than idioms; the guide says general descriptions work better than wordplay.</p>
+<h2 id="sound-and-dialogue">Sound and dialogue</h2>
+<p>Sound is the sixth part of the 2.6 prompt order. The 2.6 prompt rules define four marks that are useful to keep consistent:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mark</th><th scope="col">Use</th><th scope="col">Example (original)</th></tr></thead><tbody><tr><td>( )</td><td>Music</td><td>(a slow piano phrase with long pauses)</td></tr><tr><td>&lt; &gt;</td><td>Sound effects</td><td>&lt;rain on the awning&gt;</td></tr><tr><td>{ }</td><td>Dialogue</td><td>&lt;Nadia&gt; says: {It's now or never.}</td></tr><tr><td>【 】</td><td>Subtitles</td><td>【Chapter one】</td></tr></tbody></table></div>
+<p>For non-Chinese dialogue, the 2.6 rules recommend stating the language before the line. Put the speaker's name in angle brackets, the line in braces, and the language in the same sentence.</p>
+<p>Negative audio requests are supported, but the 2.5 guide is honest about their limits. Subtitle suppression cannot be fully eliminated. To reduce the chance of subtitles, do not repeat dialogue words outside the braces, avoid attaching acting notes to individual words, repeat &quot;No subtitles at any point&quot; at the start and end, and make sure a reference video has no subtitles. If you want no music, the guide suggests naming the related terms (music, BGM, score, instrumental, melody, synth, ambient pad) and repeating the constraint; another option is to remove the audio or music in post-production.</p>
+<h2 id="reference-assets">Reference assets</h2>
+<p>For reference-to-video, identify each asset by its upload order and its job. The 2.6 rules use <code>@Image 1</code>, <code>@Video 1</code> and <code>@Audio 1</code> and ask you to say what each asset provides, such as appearance, motion or timbre, and what should not be referenced.</p>
+<ul><li>Number assets in upload order: image, video and audio each start at 1.</li><li>State the job: &quot;use @Image 1 for the bottle's shape and label; use @Video 1 only for the camera movement.&quot;</li><li>With several subjects, list the mapping one by one; do not rely on text inside the image.</li><li>If the asset already shows a detail accurately, reference it rather than restating it.</li><li>Reference limits per request: Seedance 2.6 and 2.5 accept up to 30 images, 10 videos and 10 audio clips; the Flash models accept 10 images, 5 videos and 5 audio clips. Each reference video or audio clip is 2–30 seconds, with a combined limit of 30 seconds per type.</li><li>Portrait material is separate: for the 2.6 and 2.5 line, the tutorial does not allow a reference photo or clip showing a real person's face to be attached directly, and it points to a dedicated portrait workflow. Check that workflow and your rights before using anyone's likeness.</li><li>For editing and extension tasks, the tutorial lists stricter parameter rules: editing keeps the ratio adaptive and the duration automatic, and needs a reference video 4–30 seconds long; extension also keeps the ratio adaptive. Include a clear task word such as edit, add, remove, replace, extend or continue.</li></ul>
+<h2 id="settings-that-stay-outside-the-prompt">Settings that stay outside the prompt</h2>
+<p>These values are generation parameters or model capabilities, not a separate prompt syntax. State them in your generation tool or API call.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">Values / limits</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Duration</td><td>4–30 seconds, or auto (-1)</td><td>Editing tasks use auto. First/last-frame generation supports 4–30 or auto.</td></tr><tr><td>Aspect ratio</td><td>16:9, 4:3, 1:1, 3:4, 9:16, 21:9, adaptive</td><td>Default is adaptive. Editing, extension and first-frame tasks require adaptive.</td></tr><tr><td>Resolution</td><td>Seedance 2.6: 720p, 1080p, 4K. 2.6 Flash: 480p, 720p, 1080p. 2.5: 480p, 720p, 1080p, 4K. 2.5 Flash: 480p, 720p.</td><td>Per the 2.6 tutorial.</td></tr><tr><td>Reference inputs per request</td><td>2.6 / 2.5: 30 images, 10 videos, 10 audio. Flash: 10 images, 5 videos, 5 audio.</td><td>Per the 2.6 tutorial.</td></tr><tr><td>Draft mode</td><td>Seedance 2.5 only</td><td>Not supported on the 2.6 series or 2.5 Flash.</td></tr><tr><td>Audio languages</td><td>Chinese, Japanese, Korean, English, Spanish, Portuguese, Arabic, Thai, Vietnamese, Indonesian, Malay</td><td>11 languages listed in the 2.6 tutorial.</td></tr></tbody></table></div>
+<p>A single generation can run up to 30 seconds according to the tutorial. Always re-check the current documentation before you rely on a limit; model pages change.</p>
+<h2 id="common-failures-and-fixes">Common failures and fixes</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">What you see</th><th scope="col">What to try</th></tr></thead><tbody><tr><td>Subtitles still appear</td><td>The 2.5 guide says this cannot be fully eliminated. Avoid repeating dialogue outside the braces and acting notes on single words; repeat the no-subtitle request at the start and end; use a clean reference video.</td></tr><tr><td>Music appears despite a no-BGM request</td><td>Name the related terms explicitly (music, BGM, score, instrumental, melody, synth, pad) and repeat the request at the start and end, or remove the music in post-production.</td></tr><tr><td>A sign or label is misspelled</td><td>The 2.5 guide suggests spelling the word letter by letter in sequence or supplying the correct text as a reference image.</td></tr><tr><td>A complex multi-part task drifts</td><td>Split it into simpler reference or editing passes rather than combining every requirement in one request.</td></tr><tr><td>A storyboard is not followed frame by frame</td><td>The guide says storyboards are not strict; for strict alignment use keyframe references. Keep a storyboard to about 15 panels or fewer, use simple line-art boards and avoid dense text on them.</td></tr><tr><td>A reference video adds subtitles</td><td>Replace it with a reference video that has no subtitles.</td></tr><tr><td>A fast action looks wrong under timestamps</td><td>Describe the motion in plain language instead of assigning it to a narrow time window.</td></tr></tbody></table></div>
+<h2 id="a-short-rewriting-example">A short rewriting example</h2>
+<p>Before: &quot;A cinematic shot of a woman waiting in the rain at night.&quot;</p>
+<p>After (original, labelled layout):</p>
+<pre class="example-prompt"><code class="language-text">Subject: &lt;Nadia&gt;, a woman in her thirties in a dark green raincoat
+Action: waits at a wet crossing, checks her watch, then steps into the street as the light changes
+Scene: a quiet city intersection at night, one empty bus, rain on the asphalt
+Style: realistic short drama, 35 mm film look
+Camera: medium shot, slow push-in, eye level
+Lighting: cold streetlight from above, a warm shop window behind her
+Audio: &lt;rain on the awning&gt; and &lt;a distant bus idling&gt;. No dialogue, no music, no subtitles.</code></pre>
+<p>The rewrite adds one specific subject, one clear action, a place and time, a style, a camera position, light and sound, with explicit negative requests. It does not promise a particular result; a prompt is a set of instructions, not a guarantee.</p>
+<h2 id="faq">Frequently asked questions</h2>
+
+<details>
+  <summary>Is there an official Seedance 2.6 prompt guide?</summary>
+  <p>The official 2.6 tutorial contains a short prompt-rules section and points to the detailed 2.5 prompt guide for general prompt-writing methods. This page summarises both. It is independent and not affiliated with ByteDance, BytePlus, or Dreamina.</p>
+</details>
+
+<details>
+  <summary>Does the order of the six parts matter?</summary>
+  <p>The 2.6 tutorial asks for that order and says unnecessary parts can be omitted. The 2.5 guide uses a one-sentence summary first, then a detailed plot description. Following one of those two structures is easier to check than an unordered paragraph.</p>
+</details>
+
+<details>
+  <summary>Are timestamps required?</summary>
+  <p>No. The 2.5 guide accepts timestamps or shot labels such as Shot 1, Shot 2. Timestamps use 1-second intervals. A single-shot prompt can be written without a timeline.</p>
+</details>
+
+<details>
+  <summary>How long can a Seedance 2.6 clip be?</summary>
+  <p>The official tutorial lists a single video up to 30 seconds, with a duration parameter of 4–30 seconds or auto (-1). Editing tasks use auto. Check the current documentation before setting a value.</p>
+</details>
+
+<details>
+  <summary>Does a no-subtitles request always work?</summary>
+  <p>No. The 2.5 guide says subtitle suppression cannot be fully eliminated and lists ways to make subtitles less likely. Treat the instruction as a request.</p>
+</details>
+
+<details>
+  <summary>Can I use a real person's photo as a reference?</summary>
+  <p>Portrait material is separate: the 2.6 tutorial points to a dedicated portrait workflow, and a photo or clip showing a real person's face cannot be attached directly as a reference in the 2.6 and 2.5 line. Make sure you have the rights to any likeness you use.</p>
+</details>
+
+<details>
+  <summary>Does this guide apply to Seedance 2.5 and the Flash models?</summary>
+  <p>The prompt order and writing method are shared. Settings differ: the 2.6 tutorial lists resolution, reference limits and Draft-mode support by model. The tables above follow that tutorial.</p>
+</details>
+<section class="sources"><h2 id="sources">Sources</h2>
+<ul><li>BytePlus ModelArk — <strong>Dreamina-Seedance-2.5 series prompt guide</strong>. Page showed a last update of December 27, 2026; accessed January 1, 2027. <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide</a></li><li>BytePlus ModelArk — <strong>Dreamina-Seedance-2.6 and 2.5 series tutorial</strong>. Page showed a last update of December 27, 2026; accessed January 1, 2027. <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6" rel="noopener noreferrer">https://docs.byteplus.com/en/docs/modelark/seedance-2-6</a></li></ul></section>
+<h2 id="try-the-parts-in-a-builder">Try the parts in a builder</h2>
+<p>If you want to fill the six parts into a labeled prompt, use the <a href="../">free prompt builder</a> on this site. It runs in your browser and writes prompt text only.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+<p>Independent guide. <strong>Not affiliated with ByteDance, BytePlus, or Dreamina.</strong> &quot;Seedance&quot;, &quot;Dreamina&quot; and &quot;BytePlus&quot; are their owners' trademarks, used here only to describe the models. Prompt syntax and limits can change; the official documentation is the final reference.</p>
+    </div>
+  </footer>
+</body>
+</html>
