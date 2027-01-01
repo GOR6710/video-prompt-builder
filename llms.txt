@@ -1,0 +1,24 @@
+# Prompt Builder
+
+> Free Seedance 2.6 prompt generator: turn a few shot details into a structured, copy-ready prompt with camera, lighting, audio and reference notes. It runs in your browser, does not upload your inputs, and is an independent project not affiliated with ByteDance, BytePlus, or Dreamina.
+
+## Core tool
+
+- [Seedance 2.6 Prompt Generator](https://gor6710.github.io/video-prompt-builder/): the browser-based builder, worked examples, FAQ and sources.
+
+## Guides
+
+- [Seedance 2.6 Prompt Guide — Structure, Audio & Camera](https://gor6710.github.io/video-prompt-builder/seedance-2-6-prompt-guide/)
+- [Seedance 2.6 Prompt Examples — 20 Copy-Ready Templates](https://gor6710.github.io/video-prompt-builder/seedance-2-6-prompt-examples/)
+- [Seedance 2.6 Prompt Structure — The Six Parts in Order](https://gor6710.github.io/video-prompt-builder/seedance-2-6-prompt-structure/)
+
+## Legal and contact
+
+- [Contact](https://gor6710.github.io/video-prompt-builder/contact/)
+- [Refund policy](https://gor6710.github.io/video-prompt-builder/refund/)
+- [Terms of use](https://gor6710.github.io/video-prompt-builder/terms/)
+- [Privacy policy](https://gor6710.github.io/video-prompt-builder/privacy/)
+
+## Status
+
+Pro version is planned, not available yet, and no payment is accepted. The site is an independent project, not affiliated with ByteDance, BytePlus, Dreamina or other model providers.
