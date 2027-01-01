@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seedance 2.6 Prompt Generator — Free Structured Prompts</title>
+  <meta name="description" content="Free Seedance 2.6 prompt generator: turn a few shot details into a structured, copy-ready prompt with camera, lighting, audio and reference notes.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seedance 2.6 Prompt Generator — Free Structured Prompts">
+  <meta property="og:description" content="Free Seedance 2.6 prompt generator: turn a few shot details into a structured, copy-ready prompt with camera, lighting, audio and reference notes.">
+  <meta property="og:site_name" content="Prompt Builder">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Seedance 2.6 Prompt Generator — Free Structured Prompts">
+  <meta name="twitter:description" content="Free Seedance 2.6 prompt generator: turn a few shot details into a structured, copy-ready prompt with camera, lighting, audio and reference notes.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a17'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23c94924'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Prompt Builder",
+        "alternateName": "structured AI video prompt builder",
+        "description": "A free browser tool that turns 10 form fields into a structured, copy-ready Seedance prompt, with duration shown separately as a generation setting.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "dateModified": "2027-01-01",
+        "featureList": [
+          "10 form fields",
+          "one-click prompt copy",
+          "5 original examples",
+          "runs in the browser without an account"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this an official Seedance product?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is an independent prompt-writing helper, not affiliated with ByteDance, BytePlus, or Dreamina. \"Seedance\" and \"Dreamina\" are their owners' trademarks and are used here only to describe which models the prompts are written for. The official prompt guide and model tutorial are linked under Sources."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free? Do I need an account or API key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free, and no account, login, payment or API key is needed. The builder only writes prompt text. Generating video happens in the Seedance surface you choose, under that provider's own terms and pricing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is anything I type uploaded or stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The page is static HTML, CSS and JavaScript with no backend and no third-party scripts. Your answers are used in the browser tab to build the prompt. Nothing is sent to a server or saved by this page. If you paste the prompt into another service, that service's terms apply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool generate videos or call the API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It only creates a text prompt. It does not call the Seedance API, use your credits or create media. You paste the prompt into Dreamina, BytePlus ModelArk or another Seedance surface yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use the prompt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fill the Subject and Action fields (or load an example), then copy the prompt. In your generation tool, pick the model, set the duration and aspect ratio, paste the prompt and generate. If a detail is wrong, change one field and try again; one change at a time is easier to judge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the duration go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The duration is a generation setting, not part of the copied prompt. The duration field accepts 4–30 seconds, auto, or -1; leave it empty to omit the setting. The 2.6 tutorial lists a range of 4–30 seconds or -1 (auto); this tool shows the value under \"Generation settings (not prompt text)\" so you can set the same value in your tool or API. The 2.5 guide also describes optional prompt timestamps in 1-second units; this MVP does not add timestamps, so add them yourself if you want timed segments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Seedance 2.6 and 2.5?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The official 2.6 tutorial lists the model differences. Resolution: Seedance 2.6 supports 720p, 1080p and 4K; 2.6 Flash supports 480p, 720p and 1080p; Seedance 2.5 supports 480p, 720p, 1080p and 4K; 2.5 Flash supports 480p and 720p. Reference inputs per request: Seedance 2.6 and 2.5 accept up to 30 images, 10 videos and 10 audio clips; the Flash models accept 10 images, 5 videos and 5 audio clips. Draft mode is supported only by Seedance 2.5 (not the 2.6 series or 2.5 Flash). Both series support text-to-video, first/last-frame generation and reference, edit and extend tasks, and a single video up to 30 seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a photo or video of a real person as a reference?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not directly in the Seedance 2.6 and 2.5 series. The official tutorial says these models do not support directly uploading reference images or videos containing real human faces, and points to a separate portrait workflow. Check that page for the current process and make sure you have the rights to use anyone's likeness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I write dialogue, music and sound effects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The official 2.6 prompt rules use () for music, <> for sound effects, {} for dialogue and 【】 for subtitles, and @Image 1, @Video 1, @Audio 1 for reference assets in upload order. The Audio and Reference fields pass your text through as written, so use those marks and name each asset's job. For non-Chinese dialogue, the rules recommend stating the language before the line."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the generated prompts commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This page does not restrict your use of the text it generates. You are responsible for what you generate and for any third-party references, trademarks, music or likenesses involved. This tool does not grant rights to model names or third-party material; use of a model's output is governed by the model provider's terms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do subtitles sometimes still appear when I ask for none?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The official 2.5 prompt guide says subtitle suppression cannot currently be eliminated completely. It recommends avoiding repeated dialogue words after a line and performance notes attached to individual words, and ensuring the reference video has no subtitles. The guide also shows a clear instruction such as \"No subtitles at any point.\" This tool can include your request; it cannot enforce it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#builder">Skip to the prompt builder</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span class="wordmark">Prompt Builder</span>
+      <nav aria-label="Page sections">
+        <a href="#builder">Builder</a>
+        <a href="#examples">Examples</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1 id="page-title">Seedance 2.6 Prompt Generator</h1>
+      <p class="lede">Turn a rough idea into a structured, copy-ready Seedance prompt. Enter the subject, scene and action, pick the camera, lighting and style, and add duration, audio and reference notes. The builder assembles a clear, labeled prompt from your answers — then you paste it into Dreamina, BytePlus ModelArk or whichever Seedance surface you use.</p>
+      <p class="smallprint"><strong>Not affiliated with ByteDance, BytePlus, or Dreamina.</strong> Independent tool.</p>
+      <section id="answer" class="answer" aria-label="What this tool does">
+        <p><strong>What this tool does:</strong> This free Seedance 2.6 prompt generator turns 10 form fields into a structured, copy-ready prompt, with the duration shown separately as a generation setting. It includes 5 worked examples; no account, sign-up or upload is needed, because everything runs in your browser. Not affiliated with ByteDance, BytePlus, or Dreamina.</p>
+        <p class="updated">Last updated: <time datetime="2027-01-01">2027-01-01</time></p>
+      </section>
+    </section>
+
+    <section id="builder" class="builder" aria-labelledby="builder-title">
+      <h2 id="builder-title">Build your prompt</h2>
+      <p class="section-intro">Subject and action are required. Empty optional fields are skipped.</p>
+
+      <div class="builder-grid">
+        <form id="prompt-form" class="panel form" aria-labelledby="builder-title" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="subject">Subject <span class="req">Required</span></label>
+              <input id="subject" name="subject" type="text" autocomplete="off" maxlength="240" placeholder="e.g. a ceramic serum bottle on a wet stone ledge" aria-describedby="subject-hint" aria-required="true">
+              <p class="hint" id="subject-hint">Who or what is on screen. Add one visible detail that should stay consistent.</p>
+            </div>
+
+            <div class="field">
+              <label for="scene">Scene</label>
+              <input id="scene" name="scene" type="text" autocomplete="off" maxlength="240" placeholder="e.g. a rain-lit side street at night" aria-describedby="scene-hint">
+              <p class="hint" id="scene-hint">Location, time of day and weather.</p>
+            </div>
+
+            <div class="field full">
+              <label for="action">Action <span class="req">Required</span></label>
+              <textarea id="action" name="action" rows="2" maxlength="400" placeholder="e.g. she opens an umbrella and walks toward the camera" aria-describedby="action-hint" aria-required="true"></textarea>
+              <p class="hint" id="action-hint">What happens in the shot. One clear action is easier to control than several.</p>
+            </div>
+
+            <div class="field">
+              <label for="camera">Camera</label>
+              <input id="camera" name="camera" type="text" autocomplete="off" maxlength="240" placeholder="e.g. close-up, slow push-in, eye level" aria-describedby="camera-hint">
+              <p class="hint" id="camera-hint">Shot size, angle and movement in plain words.</p>
+            </div>
+
+            <div class="field">
+              <label for="lighting">Lighting</label>
+              <input id="lighting" name="lighting" type="text" autocomplete="off" maxlength="240" placeholder="e.g. soft window light, warm and low" aria-describedby="lighting-hint">
+              <p class="hint" id="lighting-hint">Light direction and mood.</p>
+            </div>
+
+            <div class="field">
+              <label for="style">Style</label>
+              <input id="style" name="style" type="text" autocomplete="off" maxlength="240" placeholder="e.g. cinematic live action, 35 mm film look" aria-describedby="style-hint">
+              <p class="hint" id="style-hint">Genre or look: commercial, documentary, short drama, music video, anime, UGC.</p>
+            </div>
+
+            <div class="field">
+              <label for="duration">Duration (seconds)</label>
+              <input id="duration" name="duration" type="text" autocomplete="off" maxlength="8" value="10" placeholder="e.g. 10 or auto" aria-describedby="duration-hint">
+              <p class="hint" id="duration-hint">Enter 4–30 seconds, auto, or -1. Leave empty to omit the duration setting. Shown under Generation settings, not copied into the prompt. Set the same value in your generation tool.</p>
+            </div>
+
+            <div class="field full">
+              <label for="audio">Audio</label>
+              <textarea id="audio" name="audio" rows="3" maxlength="1200" placeholder="e.g. Dialogue: &lt;Mara&gt; says in English: {I told you not to wait.} Rain on the awning. No music, no BGM, no subtitles." aria-describedby="audio-hint"></textarea>
+              <p class="hint" id="audio-hint">Passed through as written. Official 2.6 prompt rules: () for music, &lt;&gt; for sound effects, {} for dialogue. Leave empty to omit.</p>
+            </div>
+
+            <div class="field full">
+              <label for="reference">Reference assets</label>
+              <textarea id="reference" name="reference" rows="3" maxlength="800" placeholder="e.g. @Image 1 = the bottle (appearance only); @Video 1 = the camera move (0–3 s)." aria-describedby="reference-hint"></textarea>
+              <p class="hint" id="reference-hint">Number assets in upload order and say what each one is used for. Real human faces cannot be uploaded as references in Seedance 2.6/2.5 (official limit). Leave empty for text-to-video.</p>
+            </div>
+
+            <div class="field full">
+              <label for="language">Dialogue language</label>
+              <input id="language" name="language" type="text" autocomplete="off" maxlength="80" placeholder="e.g. English" aria-describedby="language-hint">
+              <p class="hint" id="language-hint">Used when there is dialogue. The official 2.6 rules recommend stating the language before non-Chinese dialogue. Official docs list audio support for Chinese, English, Spanish, Indonesian, Malay, Thai, Arabic, Portuguese, Vietnamese, Japanese and Korean.</p>
+            </div>
+          </div>
+
+          <p id="form-error" class="form-error" role="status" aria-live="polite"></p>
+          <p id="builder-status" class="sr-only" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="panel output" aria-labelledby="output-title">
+          <h2 id="output-title">Your prompt</h2>
+
+          <div id="generation-settings" class="settings" hidden>
+            <h3>Generation settings (not prompt text)</h3>
+            <p id="generation-settings-value"></p>
+            <p class="hint">Set the same duration in the generation tool you use. This value is not included in the copied prompt.</p>
+          </div>
+
+          <textarea id="prompt-output" class="prompt-output" rows="15" readonly spellcheck="false" aria-label="Generated prompt" placeholder="Fill in the Subject and Action fields and your prompt will appear here."></textarea>
+
+          <div class="output-actions">
+            <button type="button" id="copy-prompt" class="btn-primary" disabled>Copy prompt</button>
+          </div>
+
+          <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+          <p class="hint">Built in your browser. Nothing is sent to a server.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="what-title">
+      <h2 id="what-title">What the generated prompt contains</h2>
+      <p>The prompt is a labeled block in the order recommended by the public Seedance 2.6 prompt rules: subject → action → scene → style → camera → sound. Lighting and reference notes are added as visual and reference detail. The labels are this tool's own layout, not an official template.</p>
+      <ol>
+        <li><strong>Subject, Action, Scene, Style, Camera and Lighting</strong> — each line appears only when you fill that field. Empty optional fields are skipped.</li>
+        <li><strong>Reference</strong> — passed through as written. The official rules name assets @Image 1, @Video 1 and @Audio 1 and ask you to say what each asset is used for.</li>
+        <li><strong>Dialogue language</strong> — placed before the Audio line. The official rules recommend stating the language before non-Chinese dialogue.</li>
+        <li><strong>Audio</strong> — passed through as written. The official rules use () for music, &lt;&gt; for sound effects, {} for dialogue and 【】 for subtitles.</li>
+        <li><strong>Generation settings (not prompt text)</strong> — duration. The field accepts 4–30 seconds, auto, or -1; leave it empty to omit the setting. The 2.6 tutorial lists a range of 4–30 seconds or -1 (auto). The copied prompt does not include this value; set the same duration in your tool. The 2.5 guide also describes optional prompt timestamps in 1-second units; this MVP does not generate timestamps, so add them yourself if you want timed segments.</li>
+      </ol>
+
+      <h2 id="how-title">How to use the prompt</h2>
+      <ol>
+        <li>Fill the form, or load an example. Subject and action are required.</li>
+        <li>Copy the generated prompt.</li>
+        <li>Open your Seedance surface, choose the model, and set the duration and aspect ratio in its generation settings. The docs list aspect ratios 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 and adaptive.</li>
+        <li>Paste the prompt and generate. If one detail is off, change one field, regenerate and compare.</li>
+      </ol>
+
+      <h2 id="limits-title">Limits and honest notes</h2>
+      <ul>
+        <li>This tool writes text. It does not know which model, surface or version you will use and cannot promise an output; model behaviour varies.</li>
+        <li>Seedance 2.6 and 2.5 series do not support directly uploading reference images or videos containing real human faces, per the official tutorial. That tutorial points to a separate portrait workflow.</li>
+        <li>Subtitles are a known failure point. The official 2.5 prompt guide treats "no subtitles" as a request the model may not follow and lists ways to reduce the chance of them appearing.</li>
+        <li>Prompt syntax and model limits change. The facts on this page were checked on January 1, 2027 against docs that show a last update of December 27, 2026. If the official docs differ, trust the official docs.</li>
+        <li>This page claims no rankings, search volumes, traffic or earnings.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="fields-title">
+      <h2 id="fields-title">What the 10 fields do</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Field</th>
+              <th scope="col">What you enter</th>
+              <th scope="col">Where it appears</th>
+              <th scope="col">Official basis (checked 2027-01-01)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Subject</td>
+              <td>The main subject, with one visible detail</td>
+              <td>Prompt text</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a> (updated 2026-12-27): "One-Sentence Summary" and "Detailed Plot Description"</td>
+            </tr>
+            <tr>
+              <td>Scene</td>
+              <td>Location, time of day and weather</td>
+              <td>Prompt text</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a>: "One-Sentence Summary" (Location) and "Additional Notes"</td>
+            </tr>
+            <tr>
+              <td>Action</td>
+              <td>What happens in the shot</td>
+              <td>Prompt text</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6" rel="noopener noreferrer">2.6 tutorial</a>: prompt order (subject, action, scene, style, camera, sound); <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a>: "Detailed Plot Description"</td>
+            </tr>
+            <tr>
+              <td>Camera</td>
+              <td>Shot size, angle and movement</td>
+              <td>Prompt text</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a>: "Camera language" — shot size, camera movement and camera angle can be written directly</td>
+            </tr>
+            <tr>
+              <td>Lighting</td>
+              <td>Direction and mood of the light</td>
+              <td>Prompt text</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a>: "Additional Notes" (visual details); lighting appears in the guide's example prompts. No separate lighting syntax.</td>
+            </tr>
+            <tr>
+              <td>Style</td>
+              <td>Genre or look</td>
+              <td>Prompt text</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a>: "One-Sentence Summary" (Genre/Style) and "Additional Notes"</td>
+            </tr>
+            <tr>
+              <td>Duration</td>
+              <td>4–30 seconds or auto</td>
+              <td>Generation settings (not prompt text)</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6" rel="noopener noreferrer">2.6 tutorial</a>: duration parameter [4, 30] or -1 (auto); <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a>: optional timestamps use 1-second units (this MVP does not add timestamps)</td>
+            </tr>
+            <tr>
+              <td>Audio</td>
+              <td>Dialogue, music and sound effects</td>
+              <td>Prompt text</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6" rel="noopener noreferrer">2.6 tutorial</a>: prompt rules — () music, &lt;&gt; sound effects, {} dialogue, 【】 subtitles; <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a>: audio policy and negative control</td>
+            </tr>
+            <tr>
+              <td>Reference</td>
+              <td>Asset mapping in upload order</td>
+              <td>Prompt text</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6" rel="noopener noreferrer">2.6 tutorial</a>: @Image 1, @Video 1, @Audio 1; <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">2.5 prompt guide</a>: "Asset Referencing for R2V"</td>
+            </tr>
+            <tr>
+              <td>Dialogue language</td>
+              <td>Language of spoken dialogue</td>
+              <td>Prompt text (before the Audio line)</td>
+              <td><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6" rel="noopener noreferrer">2.6 tutorial</a>: "For non-Chinese dialogue, it is recommended to specify the language before the dialogue"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">These are this tool's 10 inputs, not official form-field names. Where a limit is an API parameter (duration, reference counts), the page shows it as a setting or note instead of inventing prompt syntax.</p>
+    </section>
+
+    <section class="section" aria-labelledby="does-title">
+      <h2 id="does-title">What this tool does — and does not do</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">It does</th>
+              <th scope="col">It does not</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Build a structured prompt from 10 fields</td>
+              <td>Generate video or media</td>
+            </tr>
+            <tr>
+              <td>Copy the prompt with one click</td>
+              <td>Call the Seedance API or use credits</td>
+            </tr>
+            <tr>
+              <td>Load 5 original examples</td>
+              <td>Promise a particular output</td>
+            </tr>
+            <tr>
+              <td>Run in the browser with no account</td>
+              <td>Upload or store your inputs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="examples" class="section" aria-labelledby="examples-title">
+      <h2 id="examples-title">Seedance prompt examples</h2>
+      <p class="section-intro">Load one of these five examples into the builder. Each is original prompt text written for this page, covering a product ad, a short drama scene, a music video, a landscape and a talking-head video.</p>
+      <div class="examples-grid">
+        <!-- EXAMPLES:START -->
+        <article class="example-card">
+          <p class="example-meta">Product ad</p>
+          <h3>Product ad — serum bottle at sunrise</h3>
+          <pre class="example-prompt" data-example-id="product-ad" aria-label="Example prompt for Product ad — serum bottle at sunrise">Subject: a frosted amber glass serum bottle with a matte black dropper cap and a cream label reading AURA
+Action: a single golden drop falls from the dropper into the bottle, then the bottle turns slowly on the ledge
+Scene: a wet dark basalt ledge above calm seawater at sunrise
+Style: high-end commercial product photography
+Camera: close-up, slow push-in, eye level
+Lighting: golden-hour side light with a soft white bounce
+Reference: @Image 1 = the serum bottle's shape, amber glass and label text; use it as the appearance reference only.
+Audio: Natural ocean ambience and one soft glass clink. No dialogue, no music, no BGM, no subtitles.</pre>
+          <p class="note">Generation setting: duration 10 s (not part of the prompt).</p>
+          <button type="button" class="btn-ghost load-example" data-example-id="product-ad">Load example</button>
+        </article>
+        <article class="example-card">
+          <p class="example-meta">Short drama</p>
+          <h3>Short drama — the paper bag</h3>
+          <pre class="example-prompt" data-example-id="short-drama" aria-label="Example prompt for Short drama — the paper bag">Subject: &lt;Jon&gt;, a man in his forties wearing a wet rain jacket, and &lt;Mara&gt;, a tired night-shift nurse in a teal coat
+Action: &lt;Jon&gt; holds out a crumpled paper bag; &lt;Mara&gt; pauses with her hand on the door, looks at the bag, then at him
+Scene: the entrance of a small hospital at night, under one fluorescent tube in falling rain
+Style: realistic short drama, 35 mm film look, shallow depth of field
+Camera: medium two-shot, locked-off, then slow push-in on &lt;Mara&gt;, eye level
+Lighting: cold fluorescent overhead light and warm light spilling from the hospital lobby
+Dialogue language: English
+Audio: Dialogue: &lt;Jon&gt; says in a low, tired voice: {You forgot your dinner again.} &lt;Mara&gt; replies quietly: {I told you not to wait.} Sound effects: &lt;rain on the awning&gt; and &lt;a low fluorescent hum&gt;. No music, no BGM, no subtitles.</pre>
+          <p class="note">Generation setting: duration 12 s (not part of the prompt).</p>
+          <button type="button" class="btn-ghost load-example" data-example-id="short-drama">Load example</button>
+        </article>
+        <article class="example-card">
+          <p class="example-meta">Music video</p>
+          <h3>Music video — neon garage dance</h3>
+          <pre class="example-prompt" data-example-id="music-video" aria-label="Example prompt for Music video — neon garage dance">Subject: a solo dancer in an emerald satin jacket
+Action: performs a sharp contemporary routine, hitting each accent and turning through the beat
+Scene: a rain-slicked empty parking garage lit by magenta and cyan neon
+Style: music video, anamorphic lens, crisp contrast
+Camera: medium-wide shot, slow orbit into a quick push-in, eye level
+Lighting: high-contrast neon practicals with wet reflections on the concrete
+Audio: Music: (upbeat 118 BPM electronic track with a deep bass pulse and a snare roll into the drop). Sound effects: &lt;rain drips&gt; and &lt;shoe splashes on wet concrete&gt;. No dialogue, no subtitles.</pre>
+          <p class="note">Generation setting: duration 15 s (not part of the prompt).</p>
+          <button type="button" class="btn-ghost load-example" data-example-id="music-video">Load example</button>
+        </article>
+        <article class="example-card">
+          <p class="example-meta">Landscape</p>
+          <h3>Landscape — pagoda above the clouds</h3>
+          <pre class="example-prompt" data-example-id="landscape" aria-label="Example prompt for Landscape — pagoda above the clouds">Subject: a lone ancient stone pagoda on a mountain ridge
+Action: clouds spill over the ridge while a flock of birds crosses the frame; a warm lantern glows in the pagoda window
+Scene: above a sea of clouds at blue hour
+Style: cinematic nature documentary
+Camera: wide aerial establishing shot, slow pull-out, high angle
+Lighting: blue-hour ambient light with a small warm lantern glow
+Audio: Soft wind and distant birds. No dialogue, no music, no BGM, no subtitles.</pre>
+          <p class="note">Generation setting: duration 8 s (not part of the prompt).</p>
+          <button type="button" class="btn-ghost load-example" data-example-id="landscape">Load example</button>
+        </article>
+        <article class="example-card">
+          <p class="example-meta">Talking head</p>
+          <h3>Talking head — creator intro</h3>
+          <pre class="example-prompt" data-example-id="talking-head" aria-label="Example prompt for Talking head — creator intro">Subject: Maya, a 30-something product designer in a mustard turtleneck, speaking to camera
+Action: Maya looks into the lens and delivers one short piece to camera, then smiles and leans back
+Scene: a small home studio at night with a warm desk lamp, a softly blurred bookshelf and a window showing city lights
+Style: UGC creator video, clean and natural, shallow depth of field
+Camera: medium close-up, locked-off, eye level
+Lighting: soft key light from the left, a warm practical lamp and a gentle fill
+Dialogue language: English
+Audio: Dialogue: Maya says in a warm, conversational American English voice: {I rewrote this prompt five times. This is the version I kept.} Room tone only. No music, no BGM, no subtitles.</pre>
+          <p class="note">Generation setting: duration 15 s (not part of the prompt).</p>
+          <button type="button" class="btn-ghost load-example" data-example-id="talking-head">Load example</button>
+        </article>
+        <!-- EXAMPLES:END -->
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+
+      <details>
+        <summary>Is this an official Seedance product?</summary>
+        <p>No. This is an independent prompt-writing helper, not affiliated with ByteDance, BytePlus, or Dreamina. "Seedance" and "Dreamina" are their owners' trademarks and are used here only to describe which models the prompts are written for. The official prompt guide and model tutorial are linked under Sources.</p>
+      </details>
+
+      <details>
+        <summary>Is it free? Do I need an account or API key?</summary>
+        <p>It is free, and no account, login, payment or API key is needed. The builder only writes prompt text. Generating video happens in the Seedance surface you choose, under that provider's own terms and pricing.</p>
+      </details>
+
+      <details>
+        <summary>Is anything I type uploaded or stored?</summary>
+        <p>No. The page is static HTML, CSS and JavaScript with no backend and no third-party scripts. Your answers are used in the browser tab to build the prompt. Nothing is sent to a server or saved by this page. If you paste the prompt into another service, that service's terms apply.</p>
+      </details>
+
+      <details>
+        <summary>Does this tool generate videos or call the API?</summary>
+        <p>No. It only creates a text prompt. It does not call the Seedance API, use your credits or create media. You paste the prompt into Dreamina, BytePlus ModelArk or another Seedance surface yourself.</p>
+      </details>
+
+      <details>
+        <summary>How do I use the prompt?</summary>
+        <p>Fill the Subject and Action fields (or load an example), then copy the prompt. In your generation tool, pick the model, set the duration and aspect ratio, paste the prompt and generate. If a detail is wrong, change one field and try again; one change at a time is easier to judge.</p>
+      </details>
+
+      <details>
+        <summary>Where does the duration go?</summary>
+        <p>The duration is a generation setting, not part of the copied prompt. The duration field accepts 4–30 seconds, auto, or -1; leave it empty to omit the setting. The 2.6 tutorial lists a range of 4–30 seconds or -1 (auto); this tool shows the value under "Generation settings (not prompt text)" so you can set the same value in your tool or API. The 2.5 guide also describes optional prompt timestamps in 1-second units; this MVP does not add timestamps, so add them yourself if you want timed segments.</p>
+      </details>
+
+      <details>
+        <summary>What is the difference between Seedance 2.6 and 2.5?</summary>
+        <p>The official 2.6 tutorial lists the model differences. Resolution: Seedance 2.6 supports 720p, 1080p and 4K; 2.6 Flash supports 480p, 720p and 1080p; Seedance 2.5 supports 480p, 720p, 1080p and 4K; 2.5 Flash supports 480p and 720p. Reference inputs per request: Seedance 2.6 and 2.5 accept up to 30 images, 10 videos and 10 audio clips; the Flash models accept 10 images, 5 videos and 5 audio clips. Draft mode is supported only by Seedance 2.5 (not the 2.6 series or 2.5 Flash). Both series support text-to-video, first/last-frame generation and reference, edit and extend tasks, and a single video up to 30 seconds.</p>
+      </details>
+
+      <details>
+        <summary>Can I use a photo or video of a real person as a reference?</summary>
+        <p>Not directly in the Seedance 2.6 and 2.5 series. The official tutorial says these models do not support directly uploading reference images or videos containing real human faces, and points to a separate portrait workflow. Check that page for the current process and make sure you have the rights to use anyone's likeness.</p>
+      </details>
+
+      <details>
+        <summary>How do I write dialogue, music and sound effects?</summary>
+        <p>The official 2.6 prompt rules use () for music, &lt;&gt; for sound effects, {} for dialogue and 【】 for subtitles, and @Image 1, @Video 1, @Audio 1 for reference assets in upload order. The Audio and Reference fields pass your text through as written, so use those marks and name each asset's job. For non-Chinese dialogue, the rules recommend stating the language before the line.</p>
+      </details>
+
+      <details>
+        <summary>Can I use the generated prompts commercially?</summary>
+        <p>This page does not restrict your use of the text it generates. You are responsible for what you generate and for any third-party references, trademarks, music or likenesses involved. This tool does not grant rights to model names or third-party material; use of a model's output is governed by the model provider's terms.</p>
+      </details>
+
+      <details>
+        <summary>Why do subtitles sometimes still appear when I ask for none?</summary>
+        <p>The official 2.5 prompt guide says subtitle suppression cannot currently be eliminated completely. It recommends avoiding repeated dialogue words after a line and performance notes attached to individual words, and ensuring the reference video has no subtitles. The guide also shows a clear instruction such as "No subtitles at any point." This tool can include your request; it cannot enforce it.</p>
+      </details>
+    </section>
+
+    <section id="sources" class="section" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <div class="sources">
+        <ul>
+          <li>BytePlus ModelArk — <strong>Dreamina-Seedance-2.5 series prompt guide</strong>. Last updated December 27, 2026; accessed January 1, 2027. <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide" rel="noopener noreferrer">docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide</a></li>
+          <li>BytePlus ModelArk — <strong>Dreamina-Seedance-2.6 and 2.5 series tutorial</strong>. Last updated December 27, 2026; accessed January 1, 2027. <a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6" rel="noopener noreferrer">docs.byteplus.com/en/docs/modelark/seedance-2-6</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Independent tool. <strong>Not affiliated with ByteDance, BytePlus, or Dreamina.</strong> "Seedance", "Dreamina", "BytePlus" and other names are trademarks of their respective owners, used here only to describe compatibility. This page does not generate video, call an API, or collect your inputs. The official documentation is the final reference.</p>
+      <p>Page updated January 1, 2027 · Facts checked against the official docs on January 1, 2027.</p>
+    </div>
+  </footer>
+
+  <script src="examples.js"></script>
+  <script src="builder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

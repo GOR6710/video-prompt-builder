@@ -1,0 +1,40 @@
+# robots.txt — Candidate A / Prompt Builder (candidate A launch package)
+# Policy: allow every crawler, including AI search and AI training crawlers.
+# Do not add Disallow rules for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot,
+# PerplexityBot, CCBot, Googlebot or Bingbot: all page content is public and
+# there is no member-only or private area. (Playbook 04: never block AI crawlers.)
+#
+# Site base URL (GitHub Pages project path; no trailing slash):
+# https://gor6710.github.io/video-prompt-builder
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://gor6710.github.io/video-prompt-builder/sitemap.xml

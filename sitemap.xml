@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate A / Prompt Builder — single-page static site.
+     Site base URL (GitHub Pages project path; no trailing slash):
+     https://gor6710.github.io/video-prompt-builder
+     Set <lastmod> to the actual deploy date (YYYY-MM-DD). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://gor6710.github.io/video-prompt-builder/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+</urlset>
