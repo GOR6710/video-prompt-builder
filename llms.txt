@@ -21,4 +21,4 @@
 
 ## Status
 
-Pro version is planned, not available yet, and no payment is accepted. The site is an independent project, not affiliated with ByteDance, BytePlus, Dreamina or other model providers.
+Prompt Builder Pro is available as a one-time $9 USD purchase through PayPal's hosted checkout page (63 original shot-level prompt templates across 7 groups, a multi-shot workflow, a printable shot sheet, Markdown/CSV/TXT exports, and a commercial-use licence). Paid Pro is a one-time payment; there is no subscription and nothing renews. The site is an independent project, not affiliated with ByteDance, BytePlus, Dreamina or other model providers.
